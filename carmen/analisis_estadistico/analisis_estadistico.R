@@ -30,7 +30,8 @@ suppressPackageStartupMessages({
 # 1. CONFIGURACIÓN
 # ---------------------------------------------------------------------
 ARCHIVO_CSV    <- "api_rasgos_por_documento.csv"
-CARPETA_SALIDA <- "resultados_paso5"
+CARPETA_SALIDA <- "resultados_paso5/api"
+METODO <- "API Sketch Engine" # "spaCy" o "API Sketch Engine"
 
 # Etiquetas EXACTAS de la columna "origen" del CSV
 ORIGEN_HUMANO  <- "humano"
@@ -73,12 +74,11 @@ stopifnot(UMBRAL_DIRECCION <= length(ORIGEN_LLM))
 # 2. LECTURA Y COMPROBACIONES
 # ---------------------------------------------------------------------
 leer_csv <- function(ruta) {
+  # Separador: ";" o "," (se detecta en la cabecera). Decimal: siempre "."
   primera_linea <- readLines(ruta, n = 1, warn = FALSE)
-  if (str_count(primera_linea, ";") > str_count(primera_linea, ",")) {
-    read_csv2(ruta, show_col_types = FALSE)   # separador ; y decimal ,
-  } else {
-    read_csv(ruta, show_col_types = FALSE)    # separador , y decimal .
-  }
+  separador <- if (str_count(primera_linea, ";") > str_count(primera_linea, ",")) ";" else ","
+  read_delim(ruta, delim = separador, locale = locale(decimal_mark = "."),
+             show_col_types = FALSE)
 }
 
 datos <- leer_csv(ARCHIVO_CSV)
@@ -122,11 +122,11 @@ if (!all(c("columna", "nombre") %in% names(tabla_nombres))) {
 }
 NOMBRES_RASGOS <- setNames(tabla_nombres$nombre, tabla_nombres$columna)
 
-sin_nombre <- setdiff(RASGOS, names(NOMBRES_RASGOS))
-if (length(sin_nombre) > 0) {
-  stop("Faltan nombres legibles en ", ARCHIVO_NOMBRES, " para: ",
-       paste(sin_nombre, collapse = ", "))
-}
+#sin_nombre <- setdiff(RASGOS, names(NOMBRES_RASGOS))
+#if (length(sin_nombre) > 0) {
+#  stop("Faltan nombres legibles en ", ARCHIVO_NOMBRES, " para: ",
+#       paste(sin_nombre, collapse = ", "))
+#}
 
 # Devuelve el nombre legible de una columna (o el mismo texto si no hay equivalencia)
 nombre_bonito <- function(x) {
@@ -564,7 +564,7 @@ g <- res_rasgos |>
                        name = "± -log10(p Holm)\nrojo: LLM > humano\nazul: humano > LLM") +
   labs(x = NULL, y = NULL,
        title = "Rasgos lingüísticos: cada LLM y la IA agrupada frente a los textos humanos",
-       subtitle = "Pruebas pareadas, p corregido con Holm") +
+       subtitle = sprintf("Método de extracción de rasgos: %s", METODO)) +
   theme_minimal(base_size = 11)
 ggsave(file.path(CARPETA_SALIDA, "mapa_calor.png"), g,
        width = 11, height = 9, dpi = 300)
