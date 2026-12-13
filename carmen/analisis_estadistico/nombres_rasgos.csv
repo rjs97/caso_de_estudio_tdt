@@ -1,0 +1,32 @@
+﻿columna,nombre
+TTR,Ratio Tipo de Token (TTR)
+LD,Densidad Léxica (LD)
+proporcion_adjetivos,Proporción de adjetivos
+proporcion_adjetivos_unicos,Proporción de adjetivos únicos
+proporcion_adverbios,Proporción de adverbios
+proporcion_adverbios_unicos,Proporción de adverbios únicos
+proporcion_conjunciones,Proporción de conjunciones
+proporcion_conjunciones_unicas,Proporción de conjunciones únicas
+proporcion_sustantivos,Proporción de sustantivos
+proporcion_sustantivos_unicos,Proporción de sustantivos únicos
+proporcion_preposiciones,Proporción de preposiciones
+proporcion_preposiciones_unicas,Proporción de preposiciones únicas
+proporcion_pronombres,Proporción de pronombres
+proporcion_pronombres_unicos,Proporción de pronombres únicos
+proporcion_verbos,Proporción de verbos
+proporcion_verbos_unicos,Proporción de verbos únicos
+densidad_hapax_legomenon,Densidad de hápax legómenon
+densidad_dis_legomenon,Densidad de dís legómenon
+proporcion_oraciones,Proporción de oraciones
+proporcion_oraciones_svo_canonicas,Proporción de oraciones con estructura canónica SVO
+proporcion_simbolos_ortograficos,Proporción de símbolos ortográficos
+proporcion_comas,Proporción de comas
+proporcion_comillas,Proporción de comillas
+proporcion_dos_puntos,Proporción de dos puntos
+proporcion_puntos_suspensivos_etc,Proporción de puntos suspensivos o 'etc.'
+proporcion_parentesis_apertura,Proporción de paréntesis de apertura
+proporcion_parentesis_cierre,Proporción de paréntesis de cierre
+proporcion_puntos,Proporción de puntos
+proporcion_punto_y_coma,Proporción de punto y comas
+proporcion_otra_puntuacion,Proporción de otra puntuación
+total_palabras,Total de palabras
