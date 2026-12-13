@@ -1,0 +1,9 @@
+2026-12-11 20:07:05 | INFO | === INICIO ETAPA 1 (modelo spaCy: es_core_news_lg | lowercase_tokens: True) ===
+2026-12-11 20:07:05 | INFO | Archivo vertical de entrada: C:\Ismael_CM\MASTER MADRID\IN MASTER\ASIGNATURAS\TECNOLOGÍAS DEL TEXTO\trabajo en grupo\segunda_prueba_con_guille\data\caso_de_estudio_2.vert
+2026-12-11 20:07:06 | INFO | [CONTROL 1 OK] Total <doc>=140 | Distribución tipo_version={'claude-sonnet-5-5': 28, 'DeepSeek-V4.1': 28, 'gemini-4-Hydrogen': 28, 'gpt-6': 28, 'humano': 28}
+2026-12-11 20:07:09 | INFO | [CONTROL 2 OK] 140 filas × 30 rasgos sin NaN/inf, rangos en [0, 1], coherencia puntuación max_diff=2.78e-17
+2026-12-11 20:07:10 | INFO | [CONTROL 3 OK] Excel 'anexo_II_rasgos_por_documento.xlsx' reabierto con openpyxl (141 filas × 42 columnas, encabezados exactos).
+2026-12-11 20:07:10 | INFO | === ETAPA 1 COMPLETADA CON ÉXITO ===
+2026-12-11 20:07:10 | INFO | Anexo II Excel : C:\Ismael_CM\MASTER MADRID\IN MASTER\ASIGNATURAS\TECNOLOGÍAS DEL TEXTO\trabajo en grupo\segunda_prueba_con_guille\outputs\anexo_II_rasgos_por_documento.xlsx
+2026-12-11 20:07:10 | INFO | Anexo II CSV   : C:\Ismael_CM\MASTER MADRID\IN MASTER\ASIGNATURAS\TECNOLOGÍAS DEL TEXTO\trabajo en grupo\segunda_prueba_con_guille\outputs\anexo_II_rasgos_por_documento.csv
+2026-12-11 20:07:10 | INFO | Log auditoría  : C:\Ismael_CM\MASTER MADRID\IN MASTER\ASIGNATURAS\TECNOLOGÍAS DEL TEXTO\trabajo en grupo\segunda_prueba_con_guille\outputs\logs\ejecucion_extraccion.log

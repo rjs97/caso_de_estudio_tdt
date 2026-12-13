@@ -1,0 +1,11 @@
+input_vert: "data/caso_de_estudio_2.vert"
+spacy_model: "es_core_news_lg"
+lowercase_tokens: true
+negative_class: "humano"
+llm_classes:
+  - "claude-sonnet-5-5"
+  - "DeepSeek-V4.1"
+  - "gemini-4-Hydrogen"
+  - "gpt-6"
+aggregate_class_name: "TEXTOS_ROBOTICOS"
+outputs_dir: "outputs"
