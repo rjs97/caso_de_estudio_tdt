@@ -1,4 +1,4 @@
-# Caso de estudio para Technologias del Texto
+# Caso de estudio para Tecnologías del Texto
 Scripts + datos utilizados a lo largo del proyecto
 
 
