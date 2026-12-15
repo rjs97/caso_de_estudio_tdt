@@ -13,7 +13,7 @@ El estudio se ha abordado mediante un **doble enfoque automatizado en Python** �
 > *¿Es `spaCy` (biblioteca de código abierto y completamente gratuita) igual de efectiva que Sketch Engine (herramienta bajo licencia) para extraer los rasgos morfosintácticos discriminativos de autoría robótica frente a humana, y comparten ambos enfoques resultados consistentes?*
 
 De este modo, el equipo trabaja con dos vías paralelas:
-1. **Enfoque 1 (Sketch Engine + API + Python):** Explota el etiquetador **FreeLing (esquema EAGLES)** integrado en Sketch Engine mediante su API y procesa las frecuencias en Python. **PARTE DE CARMEN Y RADHIKA. REVISAR SI FALTASE ALGO**
+1. **Enfoque 1 (Sketch Engine + API + Python):** Explota el etiquetador **FreeLing (esquema EAGLES)** integrado en Sketch Engine mediante su API y procesa las frecuencias en Python.
 2. **Enfoque 2 (este pipeline — `spaCy` `es_core_news_lg` en local):** Procesa el mismo corpus en Python empleando exclusivamente la librería abierta `spaCy` (`https://spacy.io/`). En lugar de iterar sobre decenas de archivos XML sueltos, parte del corpus ya consolidado en un único archivo vertical (`data/caso_de_estudio_2.vert`), lo que mantiene textos y metadatos perfectamente alineados en una sola fuente reproducible.
 
 ---
@@ -132,9 +132,3 @@ Antes de avanzar al análisis estadístico y compartir la matriz del **Anexo II*
 1. **Control 1 — Integridad de parsing (`<doc>` y `tipo_version`):** verifica que todos los bloques `<doc>` del vertical se han leído sin confundirse con etiquetas envolventes (`<docx>`), que están presentes todas las clases esperadas (`humano` y los 4 LLMs) y que ningún documento quedó vacío.
 2. **Control 2 — Consistencia matemática y rangos:** comprueba que no existen valores `NaN` ni infinitos (protegiendo frente a divisiones por cero), que las 30 proporciones se mantienen estrictamente dentro de `[0, 1]` y que la suma de las 9 subcategorías de puntuación (#22–#30) es coherente con el total ortográfico (#21).
 3. **Control 3 — Validación de artefactos Excel:** reabre `outputs/anexo_II_rasgos_por_documento.xlsx` con `openpyxl` tras guardarlo en disco para confirmar que el archivo es legible, tiene exactamente `N + 1` filas y todas las columnas y encabezados esperados.
-
----
-
-## 6. Pendiente de Fases 4–5: Diseño estadístico y generación de tablas comparativas
-
-*(Sección reservada para documentar en la siguiente iteración el motor estadístico: pruebas de normalidad Shapiro-Wilk, contrastes pareados 1 a 1 humano vs. LLM, contraste independiente humano vs. `TEXTOS_ROBOTICOS`, tamaño del efecto Delta de Cohen, *p*-valor bruto y generación de las 5 tablas con mapa de calor).*
