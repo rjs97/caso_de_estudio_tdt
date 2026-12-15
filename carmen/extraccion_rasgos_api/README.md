@@ -94,10 +94,3 @@ El patrón busca, dentro de una misma oración, lo siguiente:
 Los códigos POS siguen el tagset FreeLing/EAGLES: adjetivo `A`, adverbio `R`, conjunción `C`, sustantivo `N`, preposición `S`, pronombre `P` y verbo `V`. `doc.id` identifica el documento. Los metadatos de origen e identificador de referencia se obtienen aparte con CQL `<doc/>` y los atributos `doc.id`, `doc.tipo_version` y `doc.id_ref`.
 
 Los signos se filtran con `tag` de puntuación (`F`) y se agrupan por la forma `word`. El rasgo `proporcion_otra_puntuacion` suma los signos `F` que no pertenecen a las categorías específicas de la tabla. Los puntos suspensivos contemplan el carácter o token `…`/`...`, tres puntos separados y `etc.` (dos tokens: `etc` y `.`). Las comillas incluyen las variantes rectas y tipográficas listadas en la tabla. Las densidades de hápax y dís legómenon se calculan sobre la frecuencia total de cada forma `lc` en el documento, sumando sus frecuencias entre etiquetas gramaticales. Los ratios se guardan entre 0 y 1. Si el denominador es cero (total de tokens, total de palabras o vocabulario único, según el rasgo), el valor queda vacío y se muestra un aviso.
-
-## Análisis estadístico de los resultados
-
-A partir de los resultados obtenidos, es decir, de los valores de cada uno de los 30 rasgos lingüísticos para cada uno de los documentos del corpus, se realiza un análisis estadístico. El objetivo es verificar si la diferencia de valores en cada 
-rasgo es estadísticamente significativa en los textos de cada LLM y los humanos.
-
-Se recomienda consultar el [README específico](analisis_estadistico/README.md).
