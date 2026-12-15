@@ -1,9 +1,4 @@
-<<<<<<< Updated upstream
-# Caso de estudio para Tecnologías del Texto
-Scripts + datos utilizados a lo largo del proyecto
-=======
-# Caso de estudio — Grupo 4 — Tecnologías del Texto 
->>>>>>> Stashed changes
+# Caso de estudio — Grupo 4 — Tecnologías del Texto
 
 Repositorio de código, datos y resultados del trabajo en grupo sobre **detección de rasgos lingüísticos diferenciadores entre reseñas humanas de FilmAffinity y textos generados por modelos de lenguaje (LLMs)**.
 
