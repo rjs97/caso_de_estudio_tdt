@@ -1,4 +1,4 @@
-# Tecnologías del Texto - Caso de estudio
+# Extracción de rasgos lingüísticos con la API de Sketch Engine
 
 Extracción y análisis estadístico de rasgos lingüísticos de textos de autoría humana y sus contrapartidas robóticas a partir de la [API de Sketch Engine](https://www.sketchengine.eu/apidoc/#/).
 
