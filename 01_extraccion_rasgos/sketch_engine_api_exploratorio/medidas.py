@@ -16,7 +16,7 @@ USERNAME = os.environ.get('USERNAME')
 API_KEY = os.environ.get('API_KEY')
 BASE_URL = 'https://api.sketchengine.eu/bonito/run.cgi'
 CORPUS = 'user/radsubra/caso_de_estudio'
-OUTPUT_FILE = 'outputs/medidas.csv'
+OUTPUT_FILE = 'outputs/medidas'
 
 CQL_QUERIES = {
   'tokens': '[lc=".*"]',
@@ -30,6 +30,7 @@ CQL_QUERIES = {
   'verbos': '[pos="v"]',
   'puntuacion': '[tag="F.*"]',
   'ps_etc': '[lemma="\\.\\.\\.|etc"]',
+  'svo': '[ws(".*-v", ".*subject.*", ".*")] within <s/>'
 }
 
 api_calls = Counter()
@@ -42,6 +43,9 @@ def call_sketchengine_api(endpoint, data):
   }
   minute = datetime.now().strftime("%H:%M")
   api_calls[minute] += 1
+  if api_calls[minute] > 100:
+    print(json.dumps(api_calls, indent=2))
+    time.sleep(30)
   try:
     res = requests.get(BASE_URL + endpoint, params=params, auth=(USERNAME, API_KEY))
     
@@ -87,19 +91,18 @@ def extract_puntuacion_stats(items):
   return stats
 
 def write_to_file(resultados):
-  pd.DataFrame(resultados).fillna(0).to_csv(f"{OUTPUT_FILE}-{datetime.now()}", index=False)
+  pd.DataFrame(resultados).fillna(0).to_csv(f"{OUTPUT_FILE}-{datetime.now()}.csv", index=False)
   print(json.dumps(api_calls, indent=2))
 
 # MAIN CODE STARTS HERE
 file_ids = call_sketchengine_api('/attr_vals', {'avattr': 'doc.id', 'avmaxitems': 200, 'avpat': '.*'})
-conjunto_test = [f for f in file_ids.get('suggestions') if '0776' in f]
 conjunto = file_ids.get('suggestions')
 
 freq_params = {
   'fmaxitems': 0
 }
 resultados = []
-for doc in conjunto_test:
+for doc in conjunto:
   medidas_doc = {'file_id': doc}
   for medida in CQL_QUERIES:
     freq_params['q'] = f"q{CQL_QUERIES[medida]} within <doc id=\"{doc}\"/>"
@@ -122,11 +125,11 @@ for doc in conjunto_test:
         medidas_doc[medida] = 0
         if 'pos' in CQL_QUERIES[medida]:
           medidas_doc[f"{medida}_unicos"] = 0
-      time.sleep(4)
     except:
       write_to_file(resultados)
+  
   print(f"processed {doc}")
-  time.sleep(6)
+  time.sleep(10)
   resultados.append(medidas_doc)
 
 write_to_file(resultados)
